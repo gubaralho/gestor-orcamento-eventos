@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+relatorio_orcamento.txt
+.venv/
+.DS_Store
+files/
+files.zip
