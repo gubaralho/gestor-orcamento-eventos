@@ -74,11 +74,39 @@ Resultado financeiro:                     R$ 20.600,00
 Margem: 17.2%
 ```
 
+## 🤖 Resumo executivo com IA
+
+Além do relatório numérico, o projeto agora conta com `resumo_ia.py`, que
+usa a API da Anthropic (Claude) para gerar um resumo executivo em
+linguagem natural a partir dos mesmos dados — pronto para colar num e-mail
+ou apresentar ao cliente, sem precisar interpretar a tabela manualmente.
+
+### Configuração
+
+```bash
+pip install -r requirements.txt
+export ANTHROPIC_API_KEY="sua-chave-aqui"   # gerada em console.anthropic.com
+```
+
+### Uso
+
+```bash
+python resumo_ia.py --arquivo dados_exemplo.csv --receita 120000
+```
+
+Isso imprime o relatório numérico normal e, em seguida, um resumo gerado
+pelo modelo, algo como:
+
+> *"O evento fechou com margem de 17,2%, dentro do saudável para o setor.
+> O maior ponto de atenção foi a categoria Decoração, que estourou 24% do
+> orçado — vale renegociar esse contrato ou revisar o escopo no próximo
+> evento. As demais categorias ficaram controladas ou até abaixo do
+> previsto, como Marketing."*
+
 ## 🚀 Próximos passos
 
-- [ ] Integrar uma API de LLM para gerar automaticamente um resumo em
-      linguagem natural do relatório (ex: "o evento fechou com 17% de
-      margem, puxado principalmente pelo estouro em decoração")
+- [x] Integrar uma API de LLM para gerar automaticamente um resumo em
+      linguagem natural do relatório
 - [ ] Classificar despesas não categorizadas automaticamente via IA
 - [ ] Evoluir para um assistente conversacional que responde perguntas
       sobre o orçamento do evento
